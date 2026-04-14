@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Career Nest - Internship Module</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #5f2c82, #49a09d);
+    color: white;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 25px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* CONTAINER */
+.container {
+    width: 90%;
+    margin: 30px auto;
+}
+
+/* FILTERS */
+.filters {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+input, select {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    flex: 1;
+    font-size: 14px;
+}
+
+/* GRID */
+.internship-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card h3 {
+    margin: 0;
+    color: #5f2c82;
+}
+
+.info {
+    margin-top: 8px;
+    color: #555;
+}
+
+/* BUTTON */
+.apply-btn {
+    margin-top: 15px;
+    padding: 10px;
+    border: none;
+    background: #6c5ce7;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.apply-btn:hover {
+    background: #4834d4;
+}
+</style>
+</head>
+
+<body>
+
+<header>Career Nest - Internship Portal</header>
+
+<div class="container">
+
+<!-- FILTERS -->
+<div class="filters">
+    <input type="text" id="search" placeholder="Search internships...">
+
+    <select id="category">
+        <option value="">All Fields</option>
+        <option value="IT">IT</option>
+        <option value="Medical">Medical</option>
+        <option value="Education">Education</option>
+        <option value="Engineering">Engineering</option>
+        <option value="Business">Business</option>
+    </select>
+
+    <select id="location">
+        <option value="">All Locations</option>
+        <option value="Karachi">Karachi</option>
+        <option value="Lahore">Lahore</option>
+        <option value="Islamabad">Islamabad</option>
+    </select>
+
+    <select id="duration">
+        <option value="">All Durations</option>
+        <option value="1 Month">1 Month</option>
+        <option value="3 Months">3 Months</option>
+        <option value="6 Months">6 Months</option>
+    </select>
+</div>
+
+<!-- LIST -->
+<div class="internship-list" id="internshipList"></div>
+
+</div>
+
+<script>
+const internships = [
+
+    // IT
+    { title: "Web Development Intern", category: "IT", location: "Karachi", duration: "3 Months" },
+    { title: "Software Engineer Intern", category: "IT", location: "Islamabad", duration: "6 Months" },
+    { title: "Frontend Developer Intern", category: "IT", location: "Lahore", duration: "3 Months" },
+
+    // Medical
+    { title: "Medical Assistant Intern", category: "Medical", location: "Lahore", duration: "6 Months" },
+    { title: "Lab Technician Intern", category: "Medical", location: "Karachi", duration: "1 Month" },
+    { title: "Pharmacy Intern", category: "Medical", location: "Islamabad", duration: "3 Months" },
+
+    // Education
+    { title: "Teaching Intern", category: "Education", location: "Islamabad", duration: "3 Months" },
+    { title: "School Assistant Intern", category: "Education", location: "Lahore", duration: "6 Months" },
+
+    // Engineering
+    { title: "Civil Engineering Intern", category: "Engineering", location: "Karachi", duration: "6 Months" },
+    { title: "Mechanical Intern", category: "Engineering", location: "Islamabad", duration: "3 Months" },
+    { title: "Electrical Intern", category: "Engineering", location: "Lahore", duration: "3 Months" },
+
+    // Business
+    { title: "Marketing Intern", category: "Business", location: "Lahore", duration: "1 Month" },
+    { title: "Finance Intern", category: "Business", location: "Karachi", duration: "1 Month" },
+    { title: "HR Intern", category: "Business", location: "Islamabad", duration: "3 Months" }
+];
+
+const list = document.getElementById("internshipList");
+
+function displayInternships(data) {
+    list.innerHTML = "";
+
+    if (data.length === 0) {
+        list.innerHTML = "<p>No internships found</p>";
+        return;
+    }
+
+    data.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "card";
+
+        div.innerHTML = `
+            <h3>${item.title}</h3>
+            <p class="info"><b>Field:</b> ${item.category}</p>
+            <p class="info"><b>Location:</b> ${item.location}</p>
+            <p class="info"><b>Duration:</b> ${item.duration}</p>
+            <button class="apply-btn" onclick="apply('${item.title}')">Apply Now</button>
+        `;
+
+        list.appendChild(div);
+    });
+}
+
+function apply(title) {
+    alert("Application submitted for: " + title);
+}
+
+function filterData() {
+    const search = document.getElementById("search").value.toLowerCase();
+    const category = document.getElementById("category").value;
+    const location = document.getElementById("location").value;
+    const duration = document.getElementById("duration").value;
+
+    const filtered = internships.filter(item => {
+        return (
+            item.title.toLowerCase().includes(search) &&
+            (category === "" || item.category === category) &&
+            (location === "" || item.location === location) &&
+            (duration === "" || item.duration === duration)
+        );
+    });
+
+    displayInternships(filtered);
+}
+
+document.getElementById("search").addEventListener("input", filterData);
+document.getElementById("category").addEventListener("change", filterData);
+document.getElementById("location").addEventListener("change", filterData);
+document.getElementById("duration").addEventListener("change", filterData);
+
+displayInternships(internships);
+</script>
+
+</body>
+</html>

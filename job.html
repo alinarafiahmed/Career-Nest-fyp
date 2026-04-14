@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Career Nest - Job Module</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #5f2c82, #49a09d);
+    color: white;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 25px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* CONTAINER */
+.container {
+    width: 90%;
+    margin: 30px auto;
+}
+
+/* FILTERS */
+.filters {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+input, select {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    flex: 1;
+    font-size: 14px;
+}
+
+/* GRID */
+.job-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+.job-card {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.job-card:hover {
+    transform: translateY(-6px);
+}
+
+.job-card h3 {
+    margin: 0;
+    color: #5f2c82;
+}
+
+.info {
+    margin-top: 8px;
+    color: #555;
+}
+
+/* BUTTON */
+.apply-btn {
+    margin-top: 15px;
+    padding: 10px;
+    border: none;
+    background: #6c5ce7;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.apply-btn:hover {
+    background: #4834d4;
+}
+</style>
+</head>
+
+<body>
+
+<header>Career Nest - Job Portal</header>
+
+<div class="container">
+
+<!-- FILTERS -->
+<div class="filters">
+    <input type="text" id="search" placeholder="Search jobs...">
+
+    <select id="category">
+        <option value="">All Categories</option>
+        <option value="IT">IT</option>
+        <option value="Medical">Medical</option>
+        <option value="Education">Education</option>
+        <option value="Engineering">Engineering</option>
+        <option value="Business">Business</option>
+    </select>
+
+    <select id="location">
+        <option value="">All Locations</option>
+        <option value="Karachi">Karachi</option>
+        <option value="Lahore">Lahore</option>
+        <option value="Islamabad">Islamabad</option>
+    </select>
+</div>
+
+<!-- JOB LIST -->
+<div class="job-list" id="jobList"></div>
+
+</div>
+
+<script>
+const jobs = [
+
+    // IT
+    { title: "Frontend Developer", category: "IT", location: "Karachi" },
+    { title: "Backend Developer", category: "IT", location: "Islamabad" },
+    { title: "Software Engineer", category: "IT", location: "Lahore" },
+    { title: "UI/UX Designer", category: "IT", location: "Karachi" },
+
+    // Medical
+    { title: "Doctor", category: "Medical", location: "Karachi" },
+    { title: "Nurse", category: "Medical", location: "Lahore" },
+    { title: "Lab Technician", category: "Medical", location: "Islamabad" },
+
+    // Education
+    { title: "Teacher", category: "Education", location: "Islamabad" },
+    { title: "Lecturer", category: "Education", location: "Lahore" },
+    { title: "School Coordinator", category: "Education", location: "Karachi" },
+
+    // Engineering
+    { title: "Civil Engineer", category: "Engineering", location: "Karachi" },
+    { title: "Mechanical Engineer", category: "Engineering", location: "Islamabad" },
+    { title: "Electrical Engineer", category: "Engineering", location: "Lahore" },
+
+    // Business
+    { title: "Marketing Manager", category: "Business", location: "Lahore" },
+    { title: "Accountant", category: "Business", location: "Karachi" },
+    { title: "HR Manager", category: "Business", location: "Islamabad" }
+];
+
+const jobList = document.getElementById("jobList");
+
+function displayJobs(filteredJobs) {
+    jobList.innerHTML = "";
+
+    if (filteredJobs.length === 0) {
+        jobList.innerHTML = "<p>No jobs found</p>";
+        return;
+    }
+
+    filteredJobs.forEach(job => {
+        const div = document.createElement("div");
+        div.className = "job-card";
+
+        div.innerHTML = `
+            <h3>${job.title}</h3>
+            <p class="info"><b>Category:</b> ${job.category}</p>
+            <p class="info"><b>Location:</b> ${job.location}</p>
+            <button class="apply-btn" onclick="applyJob('${job.title}')">Apply Now</button>
+        `;
+
+        jobList.appendChild(div);
+    });
+}
+
+function applyJob(title) {
+    alert("You applied for: " + title);
+}
+
+function filterJobs() {
+    const search = document.getElementById("search").value.toLowerCase();
+    const category = document.getElementById("category").value;
+    const location = document.getElementById("location").value;
+
+    const filtered = jobs.filter(job => {
+        return (
+            job.title.toLowerCase().includes(search) &&
+            (category === "" || job.category === category) &&
+            (location === "" || job.location === location)
+        );
+    });
+
+    displayJobs(filtered);
+}
+
+document.getElementById("search").addEventListener("input", filterJobs);
+document.getElementById("category").addEventListener("change", filterJobs);
+document.getElementById("location").addEventListener("change", filterJobs);
+
+displayJobs(jobs);
+</script>
+
+</body>
+</html>

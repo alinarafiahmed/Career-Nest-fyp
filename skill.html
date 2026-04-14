@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Career Nest - Skills Module</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #5f2c82, #49a09d);
+    color: white;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 25px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* CONTAINER */
+.container {
+    width: 90%;
+    margin: 30px auto;
+}
+
+/* FILTERS */
+.filters {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+input, select {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    flex: 1;
+    font-size: 14px;
+}
+
+/* GRID */
+.skills-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin: 0;
+    color: #5f2c82;
+}
+
+.field {
+    margin-top: 8px;
+    color: #555;
+}
+
+.level {
+    margin-top: 5px;
+    font-weight: bold;
+    color: #6c5ce7;
+}
+
+/* BUTTON */
+.learn-btn {
+    margin-top: 15px;
+    padding: 10px;
+    border: none;
+    background: #6c5ce7;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.learn-btn:hover {
+    background: #4834d4;
+}
+</style>
+</head>
+
+<body>
+
+<header>Career Nest - Skills Portal</header>
+
+<div class="container">
+
+<!-- FILTERS -->
+<div class="filters">
+    <input type="text" id="search" placeholder="Search skills...">
+
+    <select id="category">
+        <option value="">All Fields</option>
+        <option value="IT">IT</option>
+        <option value="Medical">Medical</option>
+        <option value="Education">Education</option>
+        <option value="Engineering">Engineering</option>
+        <option value="Business">Business</option>
+    </select>
+
+    <select id="level">
+        <option value="">All Levels</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+    </select>
+</div>
+
+<!-- SKILLS -->
+<div class="skills-list" id="skillsList"></div>
+
+</div>
+
+<script>
+const skills = [
+    // IT
+    { name: "HTML & CSS", category: "IT", level: "Beginner" },
+    { name: "JavaScript", category: "IT", level: "Intermediate" },
+    { name: "Python Programming", category: "IT", level: "Advanced" },
+    { name: "React JS", category: "IT", level: "Intermediate" },
+    { name: "Database Management", category: "IT", level: "Advanced" },
+
+    // Medical
+    { name: "Patient Care", category: "Medical", level: "Beginner" },
+    { name: "Surgery Assistance", category: "Medical", level: "Advanced" },
+    { name: "Medical Coding", category: "Medical", level: "Intermediate" },
+    { name: "Lab Testing", category: "Medical", level: "Intermediate" },
+
+    // Education
+    { name: "Teaching Skills", category: "Education", level: "Intermediate" },
+    { name: "Class Management", category: "Education", level: "Beginner" },
+    { name: "Lesson Planning", category: "Education", level: "Intermediate" },
+
+    // Engineering
+    { name: "AutoCAD", category: "Engineering", level: "Intermediate" },
+    { name: "Machine Design", category: "Engineering", level: "Advanced" },
+    { name: "Project Planning", category: "Engineering", level: "Intermediate" },
+
+    // Business
+    { name: "Marketing Skills", category: "Business", level: "Beginner" },
+    { name: "Financial Analysis", category: "Business", level: "Advanced" },
+    { name: "Communication Skills", category: "Business", level: "Beginner" },
+    { name: "Management Skills", category: "Business", level: "Intermediate" }
+];
+
+const list = document.getElementById("skillsList");
+
+function displaySkills(data) {
+    list.innerHTML = "";
+
+    if (data.length === 0) {
+        list.innerHTML = "<p>No skills found</p>";
+        return;
+    }
+
+    data.forEach(skill => {
+        const div = document.createElement("div");
+        div.className = "card";
+
+        div.innerHTML = `
+            <h3>${skill.name}</h3>
+            <p class="field"><b>Field:</b> ${skill.category}</p>
+            <p class="level">Level: ${skill.level}</p>
+            <button class="learn-btn" onclick="learn('${skill.name}')">Learn More</button>
+        `;
+
+        list.appendChild(div);
+    });
+}
+
+function learn(skillName) {
+    alert("You selected: " + skillName);
+}
+
+function filterSkills() {
+    const search = document.getElementById("search").value.toLowerCase();
+    const category = document.getElementById("category").value;
+    const level = document.getElementById("level").value;
+
+    const filtered = skills.filter(skill => {
+        return (
+            skill.name.toLowerCase().includes(search) &&
+            (category === "" || skill.category === category) &&
+            (level === "" || skill.level === level)
+        );
+    });
+
+    displaySkills(filtered);
+}
+
+document.getElementById("search").addEventListener("input", filterSkills);
+document.getElementById("category").addEventListener("change", filterSkills);
+document.getElementById("level").addEventListener("change", filterSkills);
+
+displaySkills(skills);
+</script>
+
+</body>
+</html>
